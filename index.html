@@ -1,0 +1,149 @@
+﻿      <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop — Login, Cart & Wishlist</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <div class="app-shell">
+      <section id="signinPage" class="view">
+        <div class="sign-in-card">
+          <div class="sign-in-brand">
+            <div class="brand-mark">S</div>
+            <div>
+              <h1>Sign in to Shop</h1>
+              <p>Enter your email to access your cart, wishlist, and latest collections.</p>
+            </div>
+          </div>
+          <label class="field-label" for="emailInput">Email address</label>
+          <input id="emailInput" type="email" placeholder="you@example.com" />
+          <button id="signInButton" class="primary-button">Continue</button>
+        </div>
+      </section>
+
+      <section id="homePage" class="view hidden">
+        <header class="home-header">
+          <div class="profile-card">
+            <div class="profile-avatar" id="profileAvatar">A</div>
+            <div>
+              <span>Welcome back,</span>
+              <strong id="profileName">Shopper</strong>
+              <p id="profileEmail">you@example.com</p>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button id="wishlistNavButton" class="nav-button" type="button">
+              Wishlist
+              <span id="wishlistBadge" class="nav-badge hidden">0</span>
+            </button>
+            <button id="cartNavButton" class="nav-button" type="button">
+              Cart
+              <span id="cartBadge" class="nav-badge hidden">0</span>
+            </button>
+            <button id="logoutButton" class="secondary-button" type="button">Logout</button>
+          </div>
+        </header>
+
+        <section class="home-intro">
+          <h2>Your shopping profile</h2>
+          <p>Browse products, sort by price or rating, save favorites, and checkout when you are ready.</p>
+        </section>
+
+        <section class="home-controls">
+          <div class="controls-row">
+            <input id="searchField" type="search" placeholder="Search products, categories, or brands" />
+            <select id="sortSelect" class="sort-select" aria-label="Sort products">
+              <option value="default">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+          <div id="categoryList" class="category-list"></div>
+        </section>
+
+        <section class="product-grid-section">
+          <div class="section-label">
+            <strong>Available products</strong>
+            <span id="resultCount">0 items</span>
+          </div>
+          <div id="productGrid" class="product-grid"></div>
+        </section>
+      </section>
+
+      <section id="detailPage" class="view hidden">
+        <button id="backToHome" class="back-button" type="button">← Back to catalog</button>
+        <div class="detail-layout">
+          <div class="detail-image">
+            <img id="detailImage" src="" alt="Product image" />
+          </div>
+          <div class="detail-info">
+            <span id="detailCategory" class="detail-category">Category</span>
+            <h2 id="detailTitle">Product title</h2>
+            <div class="detail-meta">
+              <span id="detailRating" class="rating-badge">★ 0.0</span>
+              <span id="detailStock" class="stock-badge">In stock</span>
+            </div>
+            <p id="detailDescription">Product description.</p>
+            <strong id="detailPrice">$0.00</strong>
+            <div class="detail-actions">
+              <button id="detailAddCartButton" class="primary-button" type="button">Add to cart</button>
+              <button id="detailAddButton" class="secondary-button wishlist-toggle" type="button">♡ Add to wishlist</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="related-section">
+          <div class="section-label">
+            <strong>More from this category</strong>
+            <span id="detailRelatedCount">0 models</span>
+          </div>
+          <div id="detailRelated" class="related-grid"></div>
+        </div>
+      </section>
+
+      <section id="cartPage" class="view hidden">
+        <button id="backFromCart" class="back-button" type="button">← Back to catalog</button>
+        <div class="page-header">
+          <h2>Your cart</h2>
+          <p id="cartSummary">0 items</p>
+        </div>
+        <div id="cartItems" class="cart-list"></div>
+        <div id="cartFooter" class="cart-footer hidden">
+          <div class="cart-total-row">
+            <span>Subtotal</span>
+            <strong id="cartTotal">$0.00</strong>
+          </div>
+          <button id="checkoutButton" class="primary-button" type="button">Place order</button>
+        </div>
+      </section>
+
+      <section id="wishlistPage" class="view hidden">
+        <button id="backFromWishlist" class="back-button" type="button">← Back to catalog</button>
+        <div class="page-header">
+          <h2>Your wishlist</h2>
+          <p id="wishlistSummary">0 saved items</p>
+        </div>
+        <div id="wishlistItems" class="wishlist-grid"></div>
+      </section>
+
+      <section id="orderPage" class="view hidden">
+        <div class="order-success-card">
+          <div class="order-icon">✓</div>
+          <h2>Order confirmed!</h2>
+          <p id="orderMessage">Thank you for your purchase.</p>
+          <p id="orderId" class="order-id"></p>
+          <button id="backToShopButton" class="primary-button" type="button">Continue shopping</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="products-data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
